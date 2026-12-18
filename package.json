@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HaoyueQin/dsh-better-reasoning-effort.git"
+    "url": "git+https://github.com/2239058652/dsh-better-reasoning-effort.git"
   },
-  "homepage": "https://github.com/HaoyueQin/dsh-better-reasoning-effort",
+  "homepage": "https://github.com/2239058652/dsh-better-reasoning-effort",
   "bugs": {
-    "url": "https://github.com/HaoyueQin/dsh-better-reasoning-effort/issues"
+    "url": "https://github.com/2239058652/dsh-better-reasoning-effort/issues"
   },
   "keywords": [
     "deepseek-harness",
