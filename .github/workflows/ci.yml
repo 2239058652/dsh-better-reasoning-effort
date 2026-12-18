@@ -1,0 +1,40 @@
+# Every pull request and every push to master runs the three gates this repo
+# already has locally: typecheck, the vitest suite, and the release build.
+#
+# Nothing else looks at code quality: release.yml only runs for a pushed v* tag,
+# and sync-to-gitee.yml only mirrors. Before this workflow a red typecheck, a
+# failing test or a broken bundle could therefore reach master -- and a
+# contributor's pull request could be merged -- with nothing saying so.
+#
+# For pull_request events GitHub takes the workflow definition from the base
+# branch, so this only starts guarding PRs once it lives on master.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read          # a forked PR needs no write access to anything
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # package.json engines: ^24.22.3 || >=26.13.1 (the DSH 0.3.0 runtime floor)
+        node: ['24.22.3', '26.13.1']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      # `pnpm install` also runs the `prepare` script, so a broken build fails here.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm run build
